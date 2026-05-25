@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Дашборд клініки</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+}
+
+.container{
+    display:grid;
+    grid-template-columns: 250px 1fr;
+    grid-template-rows: 60px 1fr 1fr 50px;
+    grid-template-areas:
+        "header header"
+        "sidebar main"
+        "sidebar cards"
+        "sidebar footer";
+    height:100vh;
+}
+
+header{
+    grid-area:header;
+    background:#2c3e50;
+    color:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 20px;
+}
+
+aside{
+    grid-area:sidebar;
+    background:#34495e;
+    color:white;
+    padding:20px;
+}
+
+aside ul{
+    list-style:none;
+    margin-top:20px;
+}
+
+aside li{
+    padding:10px 0;
+}
+
+main{
+    grid-area:main;
+    padding:20px;
+}
+
+.cards{
+    grid-area:cards;
+    padding:20px;
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:15px;
+}
+
+.card{
+    background:#ecf0f1;
+    padding:15px;
+    border-radius:10px;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:scale(1.03);
+}
+
+.big{
+    grid-column:span 2;
+}
+
+footer{
+    grid-area:footer;
+    background:#2c3e50;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+</style>
+
+</head>
+
+<body>
+<div class="container">
+
+<header>
+    <h1>Клініка Dashboard</h1>
+    <button>Логін</button>
+</header>
+
+<aside>
+    <h3>Меню</h3>
+    <ul>
+        <li>Пацієнти</li>
+        <li>Лікарі</li>
+        <li>Записи</li>
+        <li>Аналітика</li>
+        <li>Налаштування</li>
+    </ul>
+</aside>
+
+<main>
+    <h2>Головна панель</h2>
+    <p>Тут знаходиться основна інформація про клініку, статистика та швидкий доступ до даних.</p>
+</main>
+
+<section class="cards">
+    <div class="card big">
+        <h3>Важлива статистика</h3>
+        <p>Кількість пацієнтів за місяць.</p>
+    </div>
+
+    <div class="card">
+        <h3>Лікарі</h3>
+        <p>Активні спеціалісти.</p>
+    </div>
+
+    <div class="card">
+        <h3>Записи</h3>
+        <p>Нові бронювання.</p>
+    </div>
+
+    <div class="card">
+        <h3>Аналітика</h3>
+        <p>Загальні показники.</p>
+    </div>
+</section>
+
+<footer>
+    © 2026 Клініка Dashboard
+</footer>
+
+</div>
+</body>
+</html>
